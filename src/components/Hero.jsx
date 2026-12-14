@@ -74,7 +74,7 @@ function PhoneMock() {
 }
 
 function HeroVisual() {
-  const [hasPhoto, setHasPhoto] = useState(Boolean(profile.photo))
+  const [hasPhoto, setHasPhoto] = useState(Boolean(profile.cutout))
   return (
     <div className="relative h-[440px] sm:h-[520px] lg:h-[600px]">
       {/* red slanted panel */}
@@ -104,18 +104,15 @@ function HeroVisual() {
 
       {hasPhoto ? (
         <>
-          <div className="absolute bottom-0 left-10 right-24 top-6 sm:left-24 sm:right-36 lg:left-20 lg:right-32">
-            <div className="relative h-full overflow-hidden rounded-[2rem] border-[6px] border-white shadow-2xl shadow-black/30">
-              <img
-                src={profile.photo}
-                alt={profile.name}
-                onError={() => setHasPhoto(false)}
-                className="size-full object-cover object-[50%_18%]"
-              />
-              <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/50 to-transparent" />
-            </div>
-          </div>
-          <div className="absolute -left-2 top-[52%] hidden scale-75 origin-left animate-float sm:block lg:-left-10">
+          {/* glow behind the figure */}
+          <div className="absolute bottom-0 left-1/2 h-3/4 w-3/4 -translate-x-1/2 rounded-full bg-white/25 blur-3xl" />
+          <img
+            src={profile.cutout}
+            alt={profile.name}
+            onError={() => setHasPhoto(false)}
+            className="absolute bottom-0 left-1/2 h-[94%] w-auto max-w-none -translate-x-[45%] object-contain drop-shadow-[0_25px_35px_rgba(0,0,0,0.35)] [clip-path:inset(-200px_-200px_0_-200px)]"
+          />
+          <div className="absolute -left-2 top-[46%] hidden scale-[0.7] origin-left animate-float sm:block lg:-left-12">
             <CodeWindow />
           </div>
         </>
