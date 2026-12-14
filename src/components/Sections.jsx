@@ -72,6 +72,14 @@ export function About() {
                   <p className="mt-1 text-xs font-semibold uppercase tracking-[0.3em] text-white/70">Since 2012</p>
                 </div>
               </div>
+              {profile.photo && (
+                <img
+                  src={profile.photo}
+                  alt=""
+                  onError={(e) => (e.currentTarget.style.display = 'none')}
+                  className="absolute inset-0 size-full object-cover object-[50%_12%]"
+                />
+              )}
               <span className="absolute bottom-4 right-4 grid size-12 place-items-center rounded-full bg-white text-brand-600 shadow-lg">
                 <Play className="size-5 fill-current" />
               </span>

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { ArrowRight, LayoutGrid, MapPin } from 'lucide-react'
 import { profile, stats } from '../data/profile'
 import { Button, Eyebrow, GithubIcon, LinkedinIcon } from './ui'
@@ -73,6 +74,7 @@ function PhoneMock() {
 }
 
 function HeroVisual() {
+  const [hasPhoto, setHasPhoto] = useState(Boolean(profile.photo))
   return (
     <div className="relative h-[440px] sm:h-[520px] lg:h-[600px]">
       {/* red slanted panel */}
@@ -89,7 +91,7 @@ function HeroVisual() {
         }}
       />
 
-      <p className="absolute right-2 top-10 rotate-[-8deg] text-right font-script text-3xl leading-8 text-white sm:right-6 sm:text-4xl sm:leading-10">
+      <p className="absolute right-2 top-10 z-10 rotate-[-8deg] drop-shadow-lg text-right font-script text-3xl leading-8 text-white sm:right-6 sm:text-4xl sm:leading-10">
         Mobile
         <br />
         Web
@@ -100,36 +102,41 @@ function HeroVisual() {
         </svg>
       </p>
 
-      {photoOrMock()}
+      {hasPhoto ? (
+        <>
+          <div className="absolute bottom-0 left-10 right-24 top-6 sm:left-24 sm:right-36 lg:left-20 lg:right-32">
+            <div className="relative h-full overflow-hidden rounded-[2rem] border-[6px] border-white shadow-2xl shadow-black/30">
+              <img
+                src={profile.photo}
+                alt={profile.name}
+                onError={() => setHasPhoto(false)}
+                className="size-full object-cover object-[50%_18%]"
+              />
+              <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/50 to-transparent" />
+            </div>
+          </div>
+          <div className="absolute -left-2 top-[52%] hidden scale-75 origin-left animate-float sm:block lg:-left-10">
+            <CodeWindow />
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="absolute left-4 top-28 right-16 animate-float sm:left-16 sm:top-32">
+            <CodeWindow />
+          </div>
+          <div className="absolute bottom-16 right-4 hidden animate-float sm:right-10 sm:block" style={{ animationDelay: '1.5s' }}>
+            <PhoneMock />
+          </div>
+        </>
+      )}
 
-      <div className="absolute bottom-16 right-4 hidden animate-float sm:right-10 sm:block" style={{ animationDelay: '1.5s' }}>
-        <PhoneMock />
-      </div>
-
-      <div className="absolute bottom-6 left-6 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-xl shadow-black/10 sm:left-14">
+      <div className={`absolute bottom-6 flex items-center gap-3 rounded-2xl ${hasPhoto ? 'right-4 sm:right-10' : 'left-6 sm:left-14'} bg-white px-4 py-3 shadow-xl shadow-black/10`}>
         <span className="grid size-10 place-items-center rounded-xl bg-brand-50 text-lg font-black text-brand-600">A</span>
         <span>
           <span className="block text-sm font-extrabold">Azure Certified</span>
           <span className="block text-xs text-slate-500">Microsoft Azure</span>
         </span>
       </div>
-    </div>
-  )
-}
-
-function photoOrMock() {
-  if (profile.photo) {
-    return (
-      <img
-        src={profile.photo}
-        alt={profile.name}
-        className="absolute bottom-0 left-1/2 h-[92%] -translate-x-1/2 object-contain drop-shadow-2xl"
-      />
-    )
-  }
-  return (
-    <div className="absolute left-4 top-28 right-16 animate-float sm:left-16 sm:top-32">
-      <CodeWindow />
     </div>
   )
 }

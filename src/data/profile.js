@@ -13,7 +13,7 @@ export const profile = {
   phone: '+91 8072117912',
   linkedin: 'https://linkedin.com/in/rajeshkumargandroid',
   github: 'https://github.com/Rajeshkumar-G-FSD',
-  photo: null,
+  photo: '/profile.jpg',
   summary:
     'IT professional with 11 years of experience spanning Android development (9 years) and Full-Stack MERN. Strong expertise in Vue.js, RESTful APIs, scalable architectures and cloud technologies, including Azure (Certified).',
   about:
